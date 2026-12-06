@@ -1,6 +1,6 @@
 {
   "name": "@rvboris/opencode-decision-router",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Opt-in OpenCode V2 delegated-task routing with model/effort profiles and a TUI indicator.",
   "main": "src/index.js",
