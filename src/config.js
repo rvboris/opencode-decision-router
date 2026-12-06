@@ -86,7 +86,12 @@ export function validateConfig(raw) {
   }
   if ('decisionModel' in raw) {
     cfg.decisionModel = requireString(raw, 'decisionModel');
-    if (!validModelId(cfg.decisionModel)) throw new ConfigError('config.decisionModel must be provider/model[#variant]');
+    // System One gateways (e.g. typesafe.ai and its mirrors) identify the
+    // deployment with a bare resource name, while OpenRouter uses
+    // provider/model[#variant]. Both are accepted; anything ambiguous is not.
+    if (!validModelId(cfg.decisionModel) && !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(cfg.decisionModel)) {
+      throw new ConfigError('config.decisionModel must be provider/model[#variant] or a bare model name');
+    }
   }
   if ('models' in raw) {
     if (!isPlainObject(raw.models)) throw new ConfigError('config.models must be an object');

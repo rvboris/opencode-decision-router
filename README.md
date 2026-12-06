@@ -128,7 +128,7 @@ See `examples/config.json` for a full annotated example.
 | `endpoint` | `https://openrouter.ai/api/alpha/decisions` | **Configurable.** HTTPS required; plain HTTP only for loopback (`localhost`/`127.0.0.1`) test endpoints. Credentials in the URL are rejected. |
 | `apiKeyEnv` | `OPENROUTER_API_KEY` | **Configurable.** Name of the environment variable holding the bearer key. |
 | `apiKeyFile` | `null` | **Configurable.** Optional absolute path to a raw key file. Content must be exactly one unambiguous token (trimmed; internal whitespace, quotes and comment markers are rejected). Takes effect only when the env var is unset. |
-| `decisionModel` | `microsoft/microsoft-decision-1` | Model used for the classification request. |
+| `decisionModel` | `microsoft/microsoft-decision-1` | Model used for the classification request. OpenRouter-style `provider/model[#variant]` or a bare name for System One gateways (e.g. `clef-flash`). |
 | `models.light` / `models.heavy` | `omniroute/light` / `omniroute/heavy` | The only two targets the classifier may choose. |
 | `agents` | explorer, librarian, fixer, oracle, designer, observer | Allowlist of subagent names that may be re-routed. |
 | `timeoutMs` | `5000` | Integer from 1 to 60000; covers the entire request, including the response body. |

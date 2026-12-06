@@ -52,7 +52,7 @@ export OPENCODE_DECISION_ROUTER_CONFIG=/absolute/path/to/config.json
 | `endpoint` | `https://openrouter.ai/api/alpha/decisions` | Настраиваемый URL. Требуется HTTPS; HTTP разрешён только для loopback-тестов (`localhost` / `127.0.0.1`). Учетные данные в URL запрещены. |
 | `apiKeyEnv` | `OPENROUTER_API_KEY` | Настраиваемое имя переменной среды с bearer-ключом. |
 | `apiKeyFile` | `null` | Необязательный абсолютный путь к файлу ключа. Читается, только если переменная ключа не задана; допускается один однозначный токен. |
-| `decisionModel` | `microsoft/microsoft-decision-1` | Модель для запроса классификации. |
+| `decisionModel` | `microsoft/microsoft-decision-1` | Модель для запроса классификации. Формат OpenRouter `provider/model[#variant]` либо голое имя для System One-шлюзов (например, `clef-flash`). |
 | `models.light` / `models.heavy` | `omniroute/light` / `omniroute/heavy` | Две цели классификации в legacy-режиме. |
 | `agents` | explorer, librarian, fixer, oracle, designer, observer | Список имён субагентов, которым разрешено менять модель. |
 | `timeoutMs` | `5000` | Целое от 1 до 60000; ограничивает весь запрос, включая чтение ответа. |

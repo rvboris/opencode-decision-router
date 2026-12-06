@@ -45,6 +45,14 @@ test('validateConfig accepts valid overrides', () => {
   assert.deepEqual(cfg.agents, ['explorer']);
 });
 
+test('validateConfig accepts a bare decisionModel for System One gateways', () => {
+  const cfg = validateConfig({ decisionModel: 'clef-flash' });
+  assert.equal(cfg.decisionModel, 'clef-flash');
+  assert.throws(() => validateConfig({ decisionModel: 'clef flash' }), ConfigError);
+  assert.throws(() => validateConfig({ decisionModel: 'clef/flash extra' }), ConfigError);
+  assert.throws(() => validateConfig({ decisionModel: 'clef#flash' }), ConfigError);
+});
+
 test('validateConfig rejects invalid values', () => {
   assert.throws(() => validateConfig([]), ConfigError);
   assert.throws(() => validateConfig({ enabled: 'yes' }), ConfigError);
